@@ -6,167 +6,361 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Life OS</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: var(--tg-theme-bg-color, #F7F6F2);
-    --card: var(--tg-theme-secondary-bg-color, #FFFFFF);
-    --ink: var(--tg-theme-text-color, #1C1B19);
-    --muted: var(--tg-theme-hint-color, #8A8983);
-    --accent: #2F6B5E;
-    --line: rgba(127,127,127,.18);
-    --high: #D52B24; --med: #E6A000; --low: #4772FA;
+    --navy:#14213D; --mus:#E0B03C; --cream:#FBF6EA; --paper:#FFFDF6; --sky:#9DBAD5; --soft:#4A5370; --line:#E2DACA;
+    --bg:var(--cream); --card:var(--paper); --ink:var(--navy); --muted:#6B7287; --raised:#F5EFDF;
+    --high:#D52B24; --med:#E6A000; --low:#4772FA;
+    --serif:"Fraunces",Georgia,serif; --sans:"Figtree",-apple-system,system-ui,sans-serif;
   }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-         font: 15px/1.35 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
-  main { padding: 16px 14px 96px; max-width: 560px; margin: 0 auto; }
-  h1 { font-size: 24px; letter-spacing: -.3px; margin: 2px 0 2px; }
-  .sub { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
-  .bar { display: flex; gap: 8px; margin-bottom: 16px; }
-  .stat { flex: 1; background: var(--card); border-radius: 12px; padding: 10px 12px; }
-  .stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
-  .stat span { font-size: 11.5px; color: var(--muted); }
-  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 18px 4px 6px; }
-  .list { background: var(--card); border-radius: 12px; overflow: hidden; }
-  .row { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-top: 1px solid var(--line); cursor: pointer; user-select: none; }
-  .row:first-child { border-top: 0; }
-  .row .t { flex: 1; min-width: 0; }
-  .row .t div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .row .t small { color: var(--muted); font-size: 12px; }
-  .row.done .t div { color: var(--muted); text-decoration: line-through; }
-  .box { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--muted); flex: none;
-         display: grid; place-items: center; color: #fff; font-size: 13px; font-weight: 700; transition: background .15s; }
-  .round { border-radius: 50%; }
-  .row.done .box { background: var(--accent); border-color: var(--accent); }
-  .row.half .box { background: linear-gradient(90deg, var(--accent) 50%, transparent 50%); border-color: var(--accent); }
-  .min { font-size: 9.5px; font-weight: 700; color: var(--accent); margin-left: 6px; letter-spacing: .5px; }
-  .time { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .moods { display: flex; gap: 6px; }
-  .mood { flex: 1; text-align: center; padding: 10px 0 6px; border-radius: 10px; background: var(--card); cursor: pointer; font-size: 22px; border: 2px solid transparent; }
-  .mood small { display: block; font-size: 10.5px; color: var(--muted); }
-  .mood.on { border-color: var(--accent); }
-  .add { display: flex; gap: 8px; margin-top: 8px; }
-  .add input { flex: 1; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; outline: none; }
-  .add input:focus { border-color: var(--accent); }
-  .add button { font: inherit; font-weight: 600; border: 0; border-radius: 10px; padding: 0 16px; background: var(--accent); color: #fff; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .chip { font-size: 12.5px; background: var(--card); border-radius: 999px; padding: 4px 10px; }
-  .empty { color: var(--muted); padding: 14px 12px; font-size: 13.5px; }
-  .note { color: var(--muted); font-size: 12px; text-align: center; margin-top: 22px; }
-  .stale { background: #E6A00022; color: var(--ink); border-radius: 10px; padding: 9px 12px; font-size: 13px; margin-bottom: 12px; }
+  .dark { --bg:#0F1729; --card:#16203A; --ink:#F6F0E1; --muted:#AEB6CA; --line:#2C3757; --raised:#1C2846; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.4 var(--sans); }
+  main { padding:14px 14px 120px; max-width:600px; margin:0 auto; }
+  header { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .seal { width:34px; height:34px; border-radius:50%; background:var(--navy); display:grid; place-items:center; color:var(--cream);
+          font:500 15px var(--serif); flex:none; }
+  .seal i { display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--mus); margin-left:1px; }
+  h1 { font:500 26px/1.1 var(--serif); letter-spacing:-.3px; margin:0; }
+  .sub { color:var(--muted); font-size:12.5px; }
+  h2 { font:600 11px var(--sans); text-transform:uppercase; letter-spacing:1.1px; color:var(--muted); margin:18px 4px 6px; }
+  .list { background:var(--card); border-radius:14px; overflow:hidden; border:1px solid var(--line); }
+  .row { display:flex; align-items:center; gap:12px; padding:11px 12px; border-top:1px solid var(--line); }
+  .row:first-child { border-top:0; }
+  .row .t { flex:1; min-width:0; cursor:pointer; }
+  .row .t div { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .row .t small { color:var(--muted); font-size:12px; }
+  .row.done .t div { color:var(--muted); text-decoration:line-through; }
+  .row.pending { opacity:.8; border-left:3px solid var(--mus); }
+  .box { width:22px; height:22px; border-radius:6px; border:2px solid var(--muted); flex:none; display:grid; place-items:center;
+         color:var(--navy); font-size:13px; font-weight:700; cursor:pointer; }
+  .round { border-radius:50%; }
+  .row.done .box { background:var(--mus); border-color:var(--mus); }
+  .row.half .box { background:linear-gradient(90deg,var(--mus) 50%,transparent 50%); border-color:var(--mus); }
+  .min { font-size:9.5px; font-weight:700; color:var(--navy); background:var(--mus); border-radius:3px; padding:0 4px; margin-left:6px; }
+  .due { font-size:12px; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .due.over { color:var(--high); } .due.today { color:var(--low); }
+  .dot { display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:4px; vertical-align:1px; }
+  .actions { display:flex; flex-wrap:wrap; gap:6px; padding:4px 12px 12px 46px; }
+  .pill { font:500 12.5px var(--sans); border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:6px 11px; cursor:pointer; display:inline-block; }
+  .pill.on { background:var(--mus); border-color:var(--mus); color:var(--navy); }
+  .pill.ghost { background:transparent; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
+  .stat b { display:block; font:500 22px var(--serif); font-variant-numeric:tabular-nums; }
+  .stat span { font-size:11.5px; color:var(--muted); }
+  .quote { border-left:4px solid var(--mus); padding:4px 0 4px 12px; font:400 17px/1.45 var(--serif); margin:6px 2px 4px; }
+  .bar { height:5px; border-radius:3px; background:var(--line); overflow:hidden; flex:1; }
+  .bar i { display:block; height:100%; background:var(--mus); }
+  input, textarea, select { font:inherit; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:10px;
+                            padding:10px 12px; outline:none; width:100%; }
+  input:focus, textarea:focus, select:focus { border-color:var(--mus); }
+  .field { margin-top:12px; } .field label { display:block; font:600 11px var(--sans); letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin:0 0 6px 2px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .two { display:flex; gap:8px; } .two > * { flex:1; min-width:0; }
+  .btn { font:600 15px var(--sans); border:0; border-radius:999px; padding:12px 20px; background:var(--mus); color:var(--navy); cursor:pointer; }
+  .btn.quiet { background:var(--raised); color:var(--ink); }
+  .fab { position:fixed; right:18px; bottom:88px; width:54px; height:54px; border-radius:50%; background:var(--mus); color:var(--navy);
+         font:400 30px/54px var(--sans); text-align:center; box-shadow:0 6px 18px rgba(0,0,0,.25); cursor:pointer; border:0; }
+  nav { position:fixed; left:0; right:0; bottom:0; display:flex; background:var(--navy); padding:6px 4px calc(6px + env(safe-area-inset-bottom)); }
+  nav button { flex:1; background:none; border:0; color:rgba(251,246,234,.72); font:500 10.5px var(--sans); padding:6px 0; border-radius:10px; cursor:pointer; }
+  nav button span { display:block; font-size:17px; line-height:1.25; }
+  nav button.on { background:var(--mus); color:var(--navy); }
+  .empty { color:var(--muted); padding:14px 12px; font-size:13.5px; }
+  .stale { background:#E0B03C33; border-radius:10px; padding:9px 12px; font-size:13px; margin-bottom:10px; }
+  .slot { padding:10px 12px; border-top:1px solid var(--line); } .slot:first-child { border-top:0; }
+  .slot .head { display:flex; justify-content:space-between; gap:8px; font-size:12.5px; color:var(--muted); margin-bottom:6px; }
+  .moods { display:flex; gap:6px; }
+  .mood { flex:1; text-align:center; padding:10px 0 6px; border-radius:12px; background:var(--card); border:2px solid var(--line); cursor:pointer; font-size:22px; }
+  .mood small { display:block; font-size:10.5px; color:var(--muted); }
+  .mood.on { border-color:var(--mus); background:#E0B03C22; }
+  .sheet { position:fixed; inset:0; background:rgba(20,33,61,.45); display:flex; align-items:flex-end; z-index:5; }
+  .sheet .in { background:var(--bg); width:100%; max-height:92vh; overflow:auto; border-radius:20px 20px 0 0; padding:18px 16px 28px; }
+  .note { color:var(--muted); font-size:12px; text-align:center; margin-top:18px; }
 </style>
 </head>
 <body>
 <main id="app"></main>
+<nav id="nav"></nav>
 <script>
-(() => {
+(async () => {
   const tg = window.Telegram && window.Telegram.WebApp;
-  if (tg) { tg.ready(); tg.expand(); }
-  const app = document.getElementById('app');
+  if (tg) { tg.ready(); tg.expand(); if (tg.colorScheme === 'dark') document.documentElement.classList.add('dark'); }
+  const app = document.getElementById('app'), nav = document.getElementById('nav');
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const now = new Date();
+  const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const today = ymd(now);
+  const addDays = (key, n) => { const d = new Date(key + 'T12:00:00'); d.setDate(d.getDate() + n); return ymd(d); };
+  const dayName = (key, opt) => new Date(key + 'T12:00:00').toLocaleDateString(undefined, opt || { weekday:'short', day:'numeric', month:'short' });
+  const haptic = () => { try { tg && tg.HapticFeedback.impactOccurred('light'); } catch (e) {} };
 
-  // Today's snapshot arrives in the link the bot gave this button: #d=<base64url JSON>.
-  // {d:"2026-12-14", g:"Adane", t:[[id, title, "HH:mm"|"", priority, done]], h:[[key, title, level 0-2, measure, minimum]], m:mood}
-  function read() {
-    const m = location.hash.match(/d=([^&]+)/);
-    if (!m) return null;
-    try {
-      const b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
-      const bin = atob(b64 + '==='.slice((b64.length + 3) % 4));
-      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-      return JSON.parse(new TextDecoder().decode(bytes));
-    } catch (e) { return null; }
+  // ----- Data packed in the link by the bot (deflate + base64url) -----
+  async function read() {
+    const h = location.hash;
+    const z = h.match(/z=([^&]+)/), d = h.match(/d=([^&]+)/);
+    const raw = (z || d) && (z || d)[1];
+    if (!raw) return null;
+    const b64 = raw.replace(/-/g,'+').replace(/_/g,'/');
+    const bytes = Uint8Array.from(atob(b64 + '==='.slice((b64.length + 3) % 4)), c => c.charCodeAt(0));
+    if (!z) return JSON.parse(new TextDecoder().decode(bytes));
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return JSON.parse(await new Response(stream).text());
   }
-  const data = read();
-  const ops = [];          // changes to send back
-  const added = [];
-
+  let data = null;
+  try { data = await read(); } catch (e) { data = null; }
   if (!data) {
-    app.innerHTML = '<h1>Life OS</h1><p class="sub">Open this from your Life OS bot in Telegram: send <b>/app</b> and tap “📱 Open Life OS”.</p>';
+    app.innerHTML = '<header><div class="seal">af<i></i></div><h1>Life OS</h1></header><p class="sub">Open this from your Life OS bot in Telegram: send <b>/app</b> and tap “📱 Open Life OS”.</p>';
     return;
   }
-
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const prio = p => p === 3 ? 'var(--high)' : p === 2 ? 'var(--med)' : p === 1 ? 'var(--low)' : 'var(--muted)';
-  const moods = [['🌧','Rough'],['☁️','Low'],['⛅️','Okay'],['🌤','Good'],['☀️','Great']];
-  const now = new Date();
-  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-
-  function haptic() { try { tg && tg.HapticFeedback.impactOccurred('light'); } catch (e) {} }
-
-  function setOp(kind, id, v) {
-    const i = ops.findIndex(o => o.k === kind && o.id === id);
-    if (i >= 0) ops.splice(i, 1);
-    ops.push({ k: kind, id, v });
-    updateButton();
+  if (!data.v) { // version 1 link (today only)
+    data = { v:1, d:data.d, t:(data.t||[]).map(t => [t[0], t[1], data.d, t[2], t[3], t[4], -1, 0]), h:data.h||[], w:[], L:[], m:data.m||0,
+             p:{ s:data.d, slots:[], ideas:{} }, s:null, g:[], tags:[] };
   }
+  data.t = data.t || []; data.h = data.h || []; data.p = data.p || { s:data.d, slots:[], ideas:{} };
 
+  // ----- Pending changes, sent together on Save -----
+  const ops = [];
+  function setOp(op, replace) {
+    if (replace) { const i = ops.findIndex(o => o.k === op.k && o.id === op.id); if (i >= 0) ops.splice(i, 1); }
+    ops.push(op); haptic(); updateButton(); render();
+  }
   function updateButton() {
     if (!tg) return;
-    const n = ops.length + added.length;
-    if (n) {
-      tg.MainButton.setParams({ text: `Save ${n} change${n > 1 ? 's' : ''} to Life OS`, color: '#2F6B5E', text_color: '#FFFFFF' });
-      tg.MainButton.show();
-    } else tg.MainButton.hide();
+    const n = ops.length;
+    if (n) { tg.MainButton.setParams({ text:`Save ${n} change${n>1?'s':''} to Life OS`, color:'#E0B03C', text_color:'#14213D' }); tg.MainButton.show(); }
+    else tg.MainButton.hide();
   }
-
-  function render() {
-    const habits = data.h || [], tasks = data.t || [];
-    const mins = habits.filter(h => h[4]);
-    const kept = mins.filter(h => h[2] > 0).length;
-    const hdone = habits.filter(h => h[2] > 0).length;
-    const tdone = tasks.filter(t => t[4]).length;
-    const d = new Date(data.d + 'T12:00:00');
-    app.innerHTML = `
-      ${data.d !== today ? '<div class="stale">This is the list from ' + esc(data.d) + '. Send /app to the bot for today’s.</div>' : ''}
-      <h1>Today</h1>
-      <div class="sub">${d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</div>
-      <div class="bar">
-        <div class="stat"><b>${kept}/${mins.length}</b><span>Minimum Day</span></div>
-        <div class="stat"><b>${hdone}/${habits.length}</b><span>Habits</span></div>
-        <div class="stat"><b>${tdone}/${tasks.length}</b><span>Tasks</span></div>
-      </div>
-      <h2>Tasks</h2>
-      <div class="list">${tasks.length ? tasks.map((t, i) => `
-        <div class="row ${t[4] ? 'done' : ''}" data-t="${i}">
-          <div class="box" style="border-color:${t[4] ? 'var(--accent)' : prio(t[3])}">${t[4] ? '✓' : ''}</div>
-          <div class="t"><div>${esc(t[1])}</div></div>
-          ${t[2] ? `<span class="time">${esc(t[2])}</span>` : ''}
-        </div>`).join('') : '<div class="empty">Nothing planned for today.</div>'}
-      </div>
-      <div class="add"><input id="new" placeholder="Add a task — “Call Berry tomorrow 3pm !high”" enterkeyhint="done"><button id="addbtn">Add</button></div>
-      <div class="chips">${added.map(a => `<span class="chip">＋ ${esc(a)}</span>`).join('')}</div>
-      <h2>Habits</h2>
-      <div class="list">${habits.map((h, i) => `
-        <div class="row ${h[2] === 2 ? 'done' : h[2] === 1 ? 'half' : ''}" data-h="${i}">
-          <div class="box round">${h[2] === 2 ? '✓' : ''}</div>
-          <div class="t"><div>${esc(h[1])}${h[4] ? '<span class="min">MIN</span>' : ''}</div></div>
-        </div>`).join('')}
-      </div>
-      <h2>How’s today?</h2>
-      <div class="moods">${moods.map((m, i) => `<div class="mood ${data.m === i + 1 ? 'on' : ''}" data-m="${i + 1}">${m[0]}<small>${m[1]}</small></div>`).join('')}</div>
-      <div class="note">Changes are sent to Life OS on your Mac when you press Save.</div>`;
-
-    app.querySelectorAll('[data-t]').forEach(el => el.onclick = () => {
-      const t = tasks[+el.dataset.t]; t[4] = t[4] ? 0 : 1; setOp('t', t[0], t[4]); haptic(); render();
-    });
-    app.querySelectorAll('[data-h]').forEach(el => el.onclick = () => {
-      const h = habits[+el.dataset.h]; h[2] = h[2] === 2 ? 0 : 2; setOp('h', h[0], h[2]); haptic(); render();
-    });
-    app.querySelectorAll('[data-m]').forEach(el => el.onclick = () => {
-      data.m = +el.dataset.m; setOp('m', 'mood', data.m); haptic(); render();
-    });
-    const input = document.getElementById('new');
-    const add = () => { const v = input.value.trim(); if (!v) return; added.push(v); updateButton(); haptic(); render(); };
-    document.getElementById('addbtn').onclick = add;
-    input.onkeydown = e => { if (e.key === 'Enter') add(); };
-  }
-
   if (tg) tg.MainButton.onClick(() => {
-    const payload = JSON.stringify({ v: 1, d: data.d, ops, add: added });
-    if (payload.length > 4000) { tg.showAlert('Too many changes at once — save part of them first.'); return; }
-    tg.sendData(payload); // Telegram closes the app and hands this to the bot
+    const payload = JSON.stringify({ v:2, d:data.d, ops });
+    if (payload.length > 4000) { tg.showAlert('That’s a lot at once — save, then carry on.'); return; }
+    tg.sendData(payload);
   });
 
+  // ----- Helpers -----
+  const lists = data.L || [];
+  const prioColor = p => p===3?'var(--high)':p===2?'var(--med)':p===1?'var(--low)':'var(--muted)';
+  function dueLabel(d, time) {
+    if (!d) return '';
+    const s = d===today?'Today':d===addDays(today,1)?'Tomorrow':d===addDays(today,-1)?'Yesterday':
+            (d>today && d<=addDays(today,6))? new Date(d+'T12:00:00').toLocaleDateString(undefined,{weekday:'long'}) : dayName(d,{day:'numeric',month:'short'});
+    return time ? `${s} ${time}` : s;
+  }
+  let open = null;
+  let tab = data.tab || 'today';
+
+  function taskRow(t) {
+    const [id, title, due, time, prio, done, li, rep] = t;
+    const list = li >= 0 ? lists[li] : null;
+    const cls = due && due < today ? 'over' : due === today ? 'today' : '';
+    let html = `<div class="row ${done?'done':''}">
+      <div class="box" data-check="${id}" style="border-color:${done?'var(--mus)':prioColor(prio)}">${done?'✓':''}</div>
+      <div class="t" data-open="${id}"><div>${esc(title)}</div>
+        <small>${list?`<span class="dot" style="background:#${esc(list[1]||'828282')}"></span>${esc(list[0])}`:''}${rep?' · 🔁 repeats':''}</small></div>
+      <span class="due ${cls}">${esc(dueLabel(due,time))}</span></div>`;
+    if (open === id) {
+      html += `<div class="actions">
+        <span class="pill" data-due="${id}|${today}">Today</span><span class="pill" data-due="${id}|${addDays(today,1)}">Tomorrow</span>
+        <span class="pill" data-due="${id}|${addDays(today,7)}">Next week</span><span class="pill ghost" data-due="${id}|">No date</span>
+        <span class="pill ${prio===3?'on':''}" data-prio="${id}|3">🔴 High</span><span class="pill ${prio===2?'on':''}" data-prio="${id}|2">🟡 Med</span>
+        <span class="pill ${prio===1?'on':''}" data-prio="${id}|1">🔵 Low</span><span class="pill ghost" data-prio="${id}|0">No priority</span>
+        <span class="pill ghost" data-letgo="${id}">Won’t do</span></div>`;
+    }
+    return html;
+  }
+  function pendingAdds() {
+    return ops.filter(o => o.k === 'a').map(o => `<div class="row pending"><div class="box"></div><div class="t"><div>${esc(o.title)}</div>
+      <small>To be added${o.d?' · '+esc(dueLabel(o.d,o.time)):''}</small></div></div>`).join('');
+  }
+  const listBlock = (name, rows) => `<h2>${esc(name)} · ${rows.length}</h2><div class="list">${rows.map(taskRow).join('')}</div>`;
+
+  // ----- Views -----
+  function viewToday() {
+    const over = data.t.filter(t => t[2] && t[2] < today && !t[5]), tod = data.t.filter(t => t[2] === today);
+    const s = data.s;
+    let h = s ? `<div class="stats"><div class="stat"><b>${s.k}/${s.K}</b><span>Minimum Day</span></div>
+      <div class="stat"><b>${tod.filter(t=>t[5]).length}/${tod.length}</b><span>Tasks today</span></div>
+      <div class="stat"><b>${s.wk}%</b><span>This week</span></div></div>` : '';
+    if (ops.some(o => o.k==='a')) h += `<h2>New</h2><div class="list">${pendingAdds()}</div>`;
+    if (over.length) h += listBlock('Overdue', over);
+    h += tod.length ? listBlock('Today', tod) : '<h2>Today</h2><div class="list"><div class="empty">Nothing planned. Tap ＋ to add.</div></div>';
+    return h + habitsDaily();
+  }
+  function viewUpcoming() {
+    let h = '';
+    for (let i = 1; i < 7; i++) {
+      const d = addDays(today, i), rows = data.t.filter(t => t[2] === d);
+      if (rows.length) h += listBlock(dayName(d, { weekday:'long', day:'numeric', month:'short' }), rows);
+    }
+    return h || '<div class="empty">Nothing in the next 7 days.</div>';
+  }
+  function viewInbox() {
+    const rows = data.t.filter(t => !t[2] && !t[5]);
+    const groups = {};
+    rows.forEach(t => { const k = t[6] >= 0 && lists[t[6]] ? lists[t[6]][0] : 'Inbox'; (groups[k] = groups[k] || []).push(t); });
+    const keys = Object.keys(groups).sort((a,b) => a==='Inbox'?-1:b==='Inbox'?1:a.localeCompare(b));
+    return keys.length ? keys.map(k => listBlock(k, groups[k])).join('') : '<div class="empty">Inbox is empty.</div>';
+  }
+  function habitsDaily() {
+    if (!data.h.length) return '';
+    return `<h2>Daily habits</h2><div class="list">${data.h.map(h => `
+      <div class="row ${h[2]===2?'done':h[2]===1?'half':''}"><div class="box round" data-habit="${esc(h[0])}">${h[2]===2?'✓':''}</div>
+      <div class="t" data-habit="${esc(h[0])}"><div>${esc(h[1])}${h[4]?'<span class="min">MIN</span>':''}</div></div></div>`).join('')}</div>`;
+  }
+  function viewHabits() {
+    let h = habitsDaily();
+    if ((data.w||[]).length) {
+      h += `<h2>This week</h2><div class="list">${data.w.map(w => {
+        const added = ops.filter(o => o.k==='s' && o.id===w[0]).length;
+        const done = w[2] + added, pct = w[3] ? Math.min(100, Math.round(done / w[3] * 100)) : 0;
+        return `<div class="row"><div class="t"><div>${esc(w[1])}</div><small>${done} of ${w[3]}${added?' (+'+added+' to save)':''}</small></div>
+          <div class="bar" style="max-width:80px"><i style="width:${pct}%"></i></div>
+          <span class="pill" data-session="${esc(w[0])}">＋1</span></div>`; }).join('')}</div>`;
+    }
+    return h;
+  }
+  const kinds = { books:['📚','Read'], films:['🎬','Watch'], albums:['🎧','Listen'], places:['⛰️','Go to'], people:['🤝','Meet / call'],
+                  art:['🖼','See'], learning:['💡','Learn'], projects:['🎨','Create'] };
+  function viewPlan() {
+    const P = data.p;
+    let h = `<h2>Week of ${esc(dayName(P.s, { day:'numeric', month:'long' }))}</h2>
+      <p class="sub" style="margin:0 4px 8px">Make each routine exact: pick an idea or type one. Save puts it on that day.</p>`;
+    if (!P.slots.length) h += '<div class="list"><div class="empty">No routine slots left this week.</div></div>';
+    else {
+      h += '<div class="list">';
+      for (const s of P.slots) {
+        const [id, day, kind, generic, time] = s;
+        const k = kinds[kind] || ['•',''];
+        const cur = ops.find(o => o.k==='pl' && o.id===id && o.d===day);
+        const ideas = P.ideas[kind] || [];
+        h += `<div class="slot"><div class="head"><span>${k[0]} ${esc(dayName(day))}${time?' · '+esc(time):''}</span><span>${esc(generic)}</span></div>
+          <input placeholder="${esc(k[1])}: type it, or tap an idea" value="${esc(cur?cur.text:'')}" data-plan="${id}|${day}">
+          <div class="chips" style="margin-top:6px">${ideas.map(i => `<span class="pill ${cur&&cur.idea===i[0]?'on':''}" data-idea="${id}|${day}|${i[0]}">${esc(i[1])}</span>`).join('')}</div></div>`;
+      }
+      h += '</div>';
+    }
+    h += '<h2>Add to an idea list</h2><div class="two"><select id="ik">' +
+      Object.keys(kinds).map(k => `<option value="${k}">${kinds[k][0]} ${k}</option>`).join('') +
+      '</select><input id="it" placeholder="e.g. Atomic Habits"></div><div style="margin-top:8px"><button class="btn quiet" id="iadd">Add idea</button></div>';
+    return h;
+  }
+  const moods = [['🌧','Rough'],['☁️','Low'],['⛅️','Okay'],['🌤','Good'],['☀️','Great']];
+  function viewJournal() {
+    const m = (ops.filter(o => o.k==='m').pop() || {}).v || data.m;
+    const saved = ops.filter(o => o.k==='j');
+    return `<h2>How’s today?</h2><div class="moods">${moods.map((x,i) => `<div class="mood ${m===i+1?'on':''}" data-mood="${i+1}">${x[0]}<small>${x[1]}</small></div>`).join('')}</div>
+      <h2>Write</h2><textarea id="jt" rows="6" placeholder="What happened today? What are you grateful for?"></textarea>
+      <div style="margin-top:8px"><button class="btn" id="jadd">Add entry</button></div>
+      ${saved.length?`<h2>To be saved</h2><div class="list">${saved.map(o=>`<div class="row pending"><div class="t"><div>${esc(o.text)}</div></div></div>`).join('')}</div>`:''}
+      <p class="note">Photos: send them straight to the bot chat, with a caption if you like.</p>`;
+  }
+  function viewMe() {
+    const s = data.s;
+    if (!s) return '<div class="empty">Send /app to the bot for your summary.</div>';
+    return `<div class="quote">${esc(s.txt)}</div>
+      <div class="stats" style="margin-top:12px">
+        <div class="stat"><b>${s.k}/${s.K}</b><span>Minimum Day today</span></div>
+        <div class="stat"><b>${s.st}</b><span>Day streak</span></div>
+        <div class="stat"><b>${s.l7}/7</b><span>Kept, last 7</span></div>
+        <div class="stat"><b>${s.wk}%</b><span>This week</span></div>
+        <div class="stat"><b>${Math.floor(s.f/60)}h${s.f%60?' '+s.f%60:''}</b><span>Focus this week</span></div>
+        <div class="stat"><b>${s.td}</b><span>Tasks done this week</span></div></div>
+      <h2>Goals this month</h2><div class="list">${(data.g||[]).map(g => `<div class="row"><div class="t"><div>${esc(g[0])}</div>
+        <small>${g[2]===9?'No number to track':g[2]<0?'Behind pace':g[2]>0?'Ahead of pace':'On pace'}</small></div>
+        ${g[1]>=0?`<div class="bar" style="max-width:80px"><i style="width:${g[1]}%;background:${g[2]<0?'var(--high)':'var(--mus)'}"></i></div>`:''}</div>`).join('')}</div>`;
+  }
+
+  // ----- New task with details -----
+  function openAdd() {
+    const sheet = document.createElement('div');
+    sheet.className = 'sheet';
+    const tags = data.tags || [];
+    const defaultDate = tab === 'inbox' ? '' : tab === 'upcoming' ? addDays(today, 1) : today;
+    sheet.innerHTML = `<div class="in">
+      <h1 style="font-size:22px">New task</h1>
+      <div class="field"><input id="a-title" placeholder="What needs doing?"></div>
+      <div class="field"><textarea id="a-notes" rows="2" placeholder="Description (optional)"></textarea></div>
+      <div class="field"><label>When</label><div class="chips">
+        <span class="pill ${defaultDate===today?'on':''}" data-d="${today}">Today</span><span class="pill ${defaultDate===addDays(today,1)?'on':''}" data-d="${addDays(today,1)}">Tomorrow</span>
+        <span class="pill" data-d="${addDays(today,7)}">Next week</span><span class="pill ${defaultDate===''?'on':''}" data-d="">No date</span></div>
+        <div class="two" style="margin-top:8px"><input type="date" id="a-date" value="${defaultDate}"><input type="time" id="a-time"></div></div>
+      <div class="field"><label>Priority</label><div class="chips">
+        <span class="pill on" data-p="0">None</span><span class="pill" data-p="1">🔵 Low</span><span class="pill" data-p="2">🟡 Medium</span><span class="pill" data-p="3">🔴 High</span></div></div>
+      <div class="field two"><div><label>List</label><select id="a-list"><option value="-1">Inbox</option>${lists.map((l,i)=>`<option value="${i}">${esc(l[0])}</option>`).join('')}</select></div>
+        <div><label>Repeat</label><select id="a-rep"><option value="">Doesn’t repeat</option><option value="daily">Daily</option><option value="weekdays">Weekdays</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></div></div>
+      <div class="field"><label>Tags</label><input id="a-tags" placeholder="work, home…"><div class="chips" style="margin-top:6px">${tags.slice(0,12).map(t=>`<span class="pill" data-tag="${esc(t)}">#${esc(t)}</span>`).join('')}</div></div>
+      <div class="field"><label>Steps (one per line)</label><textarea id="a-steps" rows="3"></textarea></div>
+      <div class="two" style="margin-top:16px"><button class="btn quiet" id="a-cancel">Cancel</button><button class="btn" id="a-ok">Add</button></div></div>`;
+    document.body.appendChild(sheet);
+    let p = 0;
+    const $ = sel => sheet.querySelector(sel);
+    sheet.querySelectorAll('[data-d]').forEach(el => el.onclick = () => {
+      sheet.querySelectorAll('[data-d]').forEach(x => x.classList.remove('on')); el.classList.add('on'); $('#a-date').value = el.dataset.d; });
+    sheet.querySelectorAll('[data-p]').forEach(el => el.onclick = () => {
+      sheet.querySelectorAll('[data-p]').forEach(x => x.classList.remove('on')); el.classList.add('on'); p = +el.dataset.p; });
+    sheet.querySelectorAll('[data-tag]').forEach(el => el.onclick = () => {
+      el.classList.toggle('on');
+      const set = new Set($('#a-tags').value.split(',').map(x=>x.trim()).filter(Boolean));
+      el.classList.contains('on') ? set.add(el.dataset.tag) : set.delete(el.dataset.tag); $('#a-tags').value = [...set].join(', '); });
+    sheet.onclick = e => { if (e.target === sheet) sheet.remove(); };
+    $('#a-cancel').onclick = () => sheet.remove();
+    $('#a-ok').onclick = () => {
+      const title = $('#a-title').value.trim();
+      if (!title) { $('#a-title').focus(); return; }
+      setOp({ k:'a', title, notes:$('#a-notes').value.trim(), d:$('#a-date').value, time:$('#a-time').value, p,
+              list:+$('#a-list').value, rep:$('#a-rep').value,
+              tags:$('#a-tags').value.split(',').map(x=>x.trim().replace(/^#/,'')).filter(Boolean),
+              steps:$('#a-steps').value.split('\n').map(x=>x.trim()).filter(Boolean) });
+      sheet.remove();
+    };
+    setTimeout(() => $('#a-title').focus(), 50);
+  }
+
+  // ----- Render -----
+  const tabs = [['today','☀︎','Today'],['upcoming','📅','Next 7'],['inbox','📥','Inbox'],['habits','◎','Habits'],['plan','🗓','Plan'],['journal','✎','Journal'],['me','●','Me']];
+  function render() {
+    const title = { today:'Today', upcoming:'Next 7 days', inbox:'Inbox & lists', habits:'Habits', plan:'Plan the week', journal:'Journal', me:data.n || 'You' }[tab];
+    const body = { today:viewToday, upcoming:viewUpcoming, inbox:viewInbox, habits:viewHabits, plan:viewPlan, journal:viewJournal, me:viewMe }[tab]();
+    app.innerHTML = `${data.d !== today ? `<div class="stale">This list is from ${esc(dayName(data.d))}. Send /app for today’s.</div>` : ''}
+      <header><div class="seal">af<i></i></div><div><h1>${esc(title)}</h1><div class="sub">${esc(dayName(today,{weekday:'long',day:'numeric',month:'long'}))}</div></div></header>
+      ${body}<p class="note">${ops.length ? 'Press Save below to send your changes to Life OS.' : 'Changes reach Life OS on your Mac when you press Save.'}</p>
+      ${['today','upcoming','inbox'].includes(tab) ? '<button class="fab" id="fab" aria-label="New task">＋</button>' : ''}`;
+    nav.innerHTML = tabs.map(t => `<button class="${tab===t[0]?'on':''}" data-tab="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join('');
+    bind();
+  }
+  const findTask = id => data.t.find(t => t[0] === id);
+  function bind() {
+    nav.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; open = null; haptic(); render(); window.scrollTo(0,0); });
+    const fab = document.getElementById('fab'); if (fab) fab.onclick = openAdd;
+    app.querySelectorAll('[data-check]').forEach(el => el.onclick = () => { const t = findTask(el.dataset.check); t[5] = t[5]?0:1; setOp({ k:'t', id:t[0], v:t[5] }, true); });
+    app.querySelectorAll('[data-open]').forEach(el => el.onclick = () => { open = open === el.dataset.open ? null : el.dataset.open; render(); });
+    app.querySelectorAll('[data-due]').forEach(el => el.onclick = () => {
+      const [id, d] = el.dataset.due.split('|'); const t = findTask(id); t[2] = d; if (!d) t[3] = ''; open = null;
+      const i = ops.findIndex(o => o.k==='r' && o.id===id); if (i >= 0) ops.splice(i, 1); setOp({ k:'r', id, d }); });
+    app.querySelectorAll('[data-prio]').forEach(el => el.onclick = () => {
+      const [id, v] = el.dataset.prio.split('|'); findTask(id)[4] = +v;
+      const i = ops.findIndex(o => o.k==='P' && o.id===id); if (i >= 0) ops.splice(i, 1); setOp({ k:'P', id, v:+v }); });
+    app.querySelectorAll('[data-letgo]').forEach(el => el.onclick = () => { const id = el.dataset.letgo; data.t = data.t.filter(t => t[0] !== id); open = null; setOp({ k:'x', id }); });
+    app.querySelectorAll('[data-habit]').forEach(el => el.onclick = () => { const h = data.h.find(x => x[0] === el.dataset.habit); h[2] = h[2]===2?0:2; setOp({ k:'h', id:h[0], v:h[2] }, true); });
+    app.querySelectorAll('[data-session]').forEach(el => el.onclick = () => setOp({ k:'s', id:el.dataset.session, v:1 }));
+    app.querySelectorAll('[data-mood]').forEach(el => el.onclick = () => setOp({ k:'m', id:'mood', v:+el.dataset.mood }, true));
+    app.querySelectorAll('[data-plan]').forEach(el => el.onchange = () => {
+      const [id, d] = el.dataset.plan.split('|'); const text = el.value.trim();
+      const i = ops.findIndex(o => o.k==='pl' && o.id===id && o.d===d); if (i >= 0) ops.splice(i, 1);
+      if (text) setOp({ k:'pl', id, d, text }); else { updateButton(); render(); } });
+    app.querySelectorAll('[data-idea]').forEach(el => el.onclick = () => {
+      const [id, d, idea] = el.dataset.idea.split('|');
+      const i = ops.findIndex(o => o.k==='pl' && o.id===id && o.d===d); if (i >= 0) ops.splice(i, 1);
+      setOp({ k:'pl', id, d, text:el.textContent, idea }); });
+    const iadd = document.getElementById('iadd');
+    if (iadd) iadd.onclick = () => { const v = document.getElementById('it').value.trim(); if (!v) return;
+      const kind = document.getElementById('ik').value; (data.p.ideas[kind] = data.p.ideas[kind] || []).push(['new', v]); setOp({ k:'i', id:kind, text:v }); };
+    const jadd = document.getElementById('jadd');
+    if (jadd) jadd.onclick = () => { const v = document.getElementById('jt').value.trim(); if (v) setOp({ k:'j', text:v }); };
+  }
   render();
 })();
 </script>
