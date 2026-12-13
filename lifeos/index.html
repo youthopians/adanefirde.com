@@ -325,7 +325,7 @@
     const title = { today:'Today', upcoming:'Next 7 days', inbox:'Inbox & lists', habits:'Habits', plan:'Plan the week', journal:'Journal', me:data.n || 'You' }[tab];
     const body = { today:viewToday, upcoming:viewUpcoming, inbox:viewInbox, habits:viewHabits, plan:viewPlan, journal:viewJournal, me:viewMe }[tab]();
     app.innerHTML = `${data.d !== today ? `<div class="stale">This list is from ${esc(dayName(data.d))}. Send /app for today’s.</div>` : ''}
-      <header><div class="seal">af<i></i></div><div><h1>${esc(title)}</h1><div class="sub">${esc(dayName(today,{weekday:'long',day:'numeric',month:'long'}))}</div></div></header>
+      <header><div class="seal">af<i></i></div><div><h1>${esc(title)}</h1><div class="sub">${esc(dayName(today,{weekday:'long',day:'numeric',month:'long'}))}${data.ts ? ` · list from ${esc(data.ts)} — send /app to refresh` : ''}</div></div></header>
       ${body}<p class="note">${ops.length ? 'Press Save below to send your changes to Life OS.' : 'Changes reach Life OS on your Mac when you press Save.'}</p>
       ${['today','upcoming','inbox'].includes(tab) ? '<button class="fab" id="fab" aria-label="New task">＋</button>' : ''}`;
     nav.innerHTML = tabs.map(t => `<button class="${tab===t[0]?'on':''}" data-tab="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join('');
