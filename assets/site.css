@@ -467,3 +467,18 @@ legend{padding:0;width:100%}
 .hdr{background:rgba(255,255,255,.82)}
 .session,.done,.mus{background:transparent}
 .logo,.wm{font-family:var(--sans);font-weight:700;letter-spacing:-.03em}
+
+/* ---- round 3: a round point, and a mark you can touch ---- */
+.pt{display:inline-block;width:.17em;height:.17em;border-radius:50%;background:var(--mus);color:transparent;overflow:hidden;text-indent:2em;white-space:nowrap;margin-left:.05em;vertical-align:baseline}
+.mark{position:relative;max-width:520px;touch-action:manipulation}
+.mark canvas{position:absolute;inset:0;display:block}
+.mark{background-image:none}
+.pattern.live{background-image:none}
+.pattern canvas{position:absolute;inset:0;display:block}
+.pattern::after{display:none}
+.pattern:not(.live)::after{display:block}
+.card{transition:border-color .2s}
+.card:hover{border-top-color:var(--mus)}
+.card .h3,.card h3{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.card:hover h3{transform:translateX(6px)}
+@media (prefers-reduced-motion:reduce){.card:hover h3{transform:none}}
