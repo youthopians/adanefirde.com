@@ -3,8 +3,8 @@
  "short_name": "adane firde",
  "start_url": "/",
  "display": "browser",
- "background_color": "#FBF6EA",
- "theme_color": "#14213D",
+ "background_color": "#F2F0E8",
+ "theme_color": "#23252A",
  "icons": [
   {
    "src": "/assets/icon-192.png",
