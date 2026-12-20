@@ -424,3 +424,35 @@ legend{padding:0;width:100%}
 @media (max-width:600px){.mark{width:120px;max-width:120px}.pattern{height:64px}.pattern::after{top:20px}}
 .card.dk .rows .p{color:#C9CCD1}
 .card.dk .rows{border-color:var(--cream)}
+
+/* ---- Swiss layer, Dec 2026: grid, hairlines, flush-left, no ornament ---- */
+:root{--g:24px;--hair:1px solid var(--navy)}
+.lab{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:var(--navy)}
+.on-navy .lab{color:var(--sky)}
+.btn,.btn.lg,.menu-btn{border-radius:0}
+.btn:active{transform:scale(.97);transition:transform .1s ease-out}
+.hdr{position:sticky;top:0;z-index:20;background:rgba(242,240,232,.82);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border-bottom:var(--hair)}
+@media (prefers-reduced-transparency:reduce){.hdr{background:var(--cream);backdrop-filter:none}}
+.h1{letter-spacing:-.05em;line-height:.9}
+.h2{letter-spacing:-.04em;line-height:.95}
+/* every section opens on a hairline, label left, heading on the grid */
+.sec:not(.hero):not(.navy)>.wrap{border-top:var(--hair);padding-top:28px}
+.head-row{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);column-gap:var(--g);align-items:end}
+.head-row>:last-child{justify-self:start}
+/* flat columns instead of boxes */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
+.card,.card.dk{background:transparent;border:0;border-top:2px solid var(--navy);padding:20px 0 0;color:var(--navy)}
+.card.dk{border-top-color:var(--mus)}
+.card.dk .t,.card.dk .more,.card.dk .h3,.card.dk h3{color:var(--navy)}
+.card.dk .lab{color:var(--navy)}
+.card.dk .rows .p{color:var(--soft)}
+.card.dk .rows{border-color:var(--navy)}
+.rows{border-top:1px solid var(--navy)}
+.rows div,.tier,.toc a,.dots li,.work article{border-bottom:1px solid var(--line)!important}
+.session{background:transparent;border-top:2px solid var(--navy);border-bottom:1px solid var(--navy);padding:28px 0}
+.rule{border-top-width:2px}
+.mark{border:0;background-color:transparent;background-size:16px 16px}
+.pattern{background-size:16px 16px}
+.also{border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:900px){.cards{grid-template-columns:1fr}.head-row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
