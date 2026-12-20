@@ -482,3 +482,38 @@ legend{padding:0;width:100%}
 .card .h3,.card h3{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .card:hover h3{transform:translateX(6px)}
 @media (prefers-reduced-motion:reduce){.card:hover h3{transform:none}}
+
+/* ---- round 4: a real Swiss layout — one 12-column grid, labels in the left rail ---- */
+@media (min-width:1000px){
+  .sec>.wrap,.hero>.wrap,.hero-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+  .sec>.wrap>*{grid-column:4/-1;min-width:0}
+  .sec>.wrap>.stack,.sec>.wrap>.head-row,.sec>.wrap>.head-row>.stack{display:contents}
+  .sec>.wrap>.stack>.lab,.sec>.wrap>.head-row .lab{grid-column:1/4;grid-row:1;padding-top:.9em;margin:0}
+  .sec>.wrap>.stack>.h2,.sec>.wrap>.head-row .h2{grid-column:4/-1;grid-row:1;margin:0 0 20px}
+  .sec>.wrap>.head-row>p.t{grid-column:4/10;max-width:none!important;margin-bottom:48px}
+  .sec>.wrap>.stack+*{margin-top:40px}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  /* hero as a poster: headline across the full measure, everything else hangs off the grid */
+  .hero>.wrap>*{grid-column:1/-1}
+  .hero-l{display:contents}
+  .hero-g{grid-column:1/-1}
+  .hero-g .lab{grid-column:1/5;grid-row:1}
+  .hero-g .h1{grid-column:1/-1;grid-row:2;font-size:clamp(96px,13.2vw,224px);margin:12px 0 28px;white-space:nowrap}
+  .hero-g .lead{grid-column:1/6;grid-row:3;max-width:none}
+  .hero-g .cta-row{grid-column:1/6;grid-row:4}
+  .hero-g .small{grid-column:1/6;grid-row:5}
+  .hero-r{grid-column:8/-1;grid-row:3/7;margin-top:-24px}
+  .hero-r .mark{max-width:none;width:100%;margin:0}
+  .hero>.wrap>.pattern{grid-column:1/-1}
+  .hero>.wrap>.lab{grid-column:1/4;padding-top:6px}
+  .hero>.wrap>.clients{grid-column:4/-1;margin-top:64px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px}
+  .hero>.wrap>p.lab[style]{margin-top:64px!important}
+  .work article{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:24px}
+  .work article>div{grid-column:1/5}.work article>.t{grid-column:5/-1}
+}
+@media (min-width:1000px){
+  .card h3.serif{font-size:clamp(24px,2.1vw,30px)!important;line-height:1.08}
+  .steps{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+  .steps h3.serif{font-size:clamp(24px,2.1vw,30px)!important}
+}
