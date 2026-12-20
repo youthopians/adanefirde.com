@@ -456,3 +456,14 @@ legend{padding:0;width:100%}
 .also{border-top:1px solid var(--line);padding-top:16px}
 @media (max-width:900px){.cards{grid-template-columns:1fr}.head-row{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+
+/* ---- Swiss, round 2: neutral white ground, sans headlines ---- */
+:root{--cream:#FFFFFF;--paper:#F5F5F3;--line:#D9D9D6;--serif:var(--sans)}
+.h1,.h2,.h3,.serif,.clients span,.price{font-family:var(--sans)!important;font-weight:700}
+.h1{letter-spacing:-.055em;line-height:.88}
+.h2{letter-spacing:-.045em;line-height:.92}
+.h3,h3.serif{font-weight:600;letter-spacing:-.02em}
+.clients span{font-weight:500;letter-spacing:-.01em}
+.hdr{background:rgba(255,255,255,.82)}
+.session,.done,.mus{background:transparent}
+.logo,.wm{font-family:var(--sans);font-weight:700;letter-spacing:-.03em}
