@@ -9,7 +9,7 @@ function field(el){
   var red=getComputedStyle(document.documentElement).getPropertyValue('--mus').trim()||'#D43D2F';
   var ink=getComputedStyle(document.documentElement).getPropertyValue('--navy').trim()||'#23252A';
   var grey=getComputedStyle(document.documentElement).getPropertyValue('--sky').trim()||'#9AA3AF';
-  function size(){var r=el.getBoundingClientRect();W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(dpr,0,0,dpr,0,0);s=Math.min(W/VW,H/VH)*.74;ox=(W-VW*s)/2;oy=(H-VH*s)/2;}
+  function size(){var r=el.getBoundingClientRect();W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(dpr,0,0,dpr,0,0);s=Math.min(W/VW,H/VH)*(el.closest('.field')?.9:.74);ox=(W-VW*s)/2;oy=(H-VH*s)/2;}
   size(); addEventListener('resize',size);
   var g=16; // ambient grid
   for(var i=0;i<P.length;i++){var p=P[i];dots.push({hx:p[0],hy:p[1],r:p[2],red:p[3],x:Math.random()*VW,y:Math.random()*VH,vx:0,vy:0,d:Math.random()*500});}
